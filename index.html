@@ -7,13 +7,13 @@
 <meta name="description" content="Business projects, internships and volunteer work.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Italiana&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Italiana&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet">
 
 <style>
 /* ============ 1. COLORS AND FONTS: edit here ============ */
 :root {
   --ink: #46344f;
-  --ink-soft: #705d79;
+  --ink-soft: #66526f;
   --pink: #f3c9d8;
   --rose: #d987a6;
   --lilac: #c9bfdc;
@@ -29,15 +29,15 @@
   --bg-about: #dfd3ed;
 
   --display: "Italiana", "Noto Serif TC", serif;
-  --body: "Figtree", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --dock: 160px;               /* space kept for the bottom tab dial */
+  --body: "Cormorant Garamond", "Noto Serif TC", "PMingLiU", serif;
+  --dock: 176px;               /* space kept for the bottom tab dial */
 }
 
 /* ============ 2. BASE ============ */
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; }
 body {
-  font: 400 17px/1.6 var(--body);
+  font: 500 clamp(20px, 1.8vw, 24px)/1.45 var(--body);
   color: var(--ink);
   background: var(--bg-home);
   transition: background-color .9s ease;
@@ -74,8 +74,8 @@ a { color: inherit; }
   padding: clamp(20px, 5vh, 48px) 20px 0;
   text-align: center; pointer-events: none;
 }
-.intro h1 { font: 400 clamp(29px, 6vw, 68px)/1.05 var(--display); }
-.intro p { margin-top: 6px; color: var(--ink-soft); }
+.intro h1 { font: 400 clamp(32px, min(8.6vw, 14vh), 108px)/1.05 var(--display); }
+.intro p { margin-top: 8px; font-size: clamp(20px, 2.3vw, 31px); font-weight: 600; line-height: 1.2; color: #5b4766; }
 
 /* ============ 4. DIAL (orbit on main page, tab bar on the others) ============ */
 .dial { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
@@ -92,39 +92,26 @@ a { color: inherit; }
   pointer-events: auto; touch-action: none; user-select: none; -webkit-user-drag: none;
   will-change: transform;
 }
+/* butterfly: ink brush lines over a soft wash of color, wings flap */
 .bead {
   position: absolute; left: -46px; top: -46px; width: 92px; height: 92px;
-  display: grid; place-items: center; border-radius: 50%;
-  /* sphere: light from the upper left, shadow and bounce light lower right */
-  background: radial-gradient(circle at 33% 27%,
-    color-mix(in srgb, var(--c) 25%, #fff) 0,
-    var(--c) 38%,
-    color-mix(in srgb, var(--c) 45%, var(--shade)) 80%,
-    var(--shade) 100%);
-  box-shadow:
-    inset -5px -6px 12px rgb(255 255 255 / .28),
-    0 12px 22px rgb(70 44 98 / .3);
-}
-.bead::after {                            /* glossy highlight */
-  content: ""; position: absolute; left: 17%; top: 10%; width: 36%; height: 23%;
-  border-radius: 50%; transform: rotate(-32deg);
-  background: radial-gradient(closest-side, rgb(255 255 255 / .95), transparent);
-}
-.bead svg {
-  width: 46px; height: 46px; overflow: visible;
-  fill: var(--paper); stroke: var(--ink); stroke-width: 1.2;
-  stroke-linejoin: round; stroke-linecap: round;
-  transform: perspective(160px) translateX(calc(var(--turn, 0) * 9px)) rotateY(calc(var(--turn, 0) * 38deg));
   transition: scale .35s ease;
 }
-.node:hover .bead svg { scale: 1.16; }
+.node:hover .bead { scale: 1.1; }
+.bead svg { position: absolute; left: -19px; top: -9px; width: 130px; height: 110px; overflow: visible; }
+.ink { fill: var(--ink); }
+.wash { fill: var(--c); }
+.wing { transform-origin: 0 0; transform: var(--open); animation: flap var(--beat) ease-in-out infinite alternate; }
+@keyframes flap { from { transform: var(--open); } to { transform: var(--shut); } }
 .node:focus-visible { outline: none; }
-.node:focus-visible .bead { outline: 4px solid var(--purple); outline-offset: 4px; }
+.node:focus-visible .bead { outline: 4px solid var(--purple); outline-offset: 10px; border-radius: 20px; }
 .node .label {
   position: absolute; left: 0; top: 0;
-  font-size: 14px; font-weight: 500; line-height: 1.2; white-space: nowrap;
+  font-size: 25px; font-weight: 600; line-height: 1.1; white-space: nowrap;
+  transition: font-size .5s ease;
 }
-.node[aria-current="page"] .label { font-weight: 600; }
+.docked .node .label { font-size: 21px; }
+.node[aria-current="page"] .label { font-weight: 700; }
 
 /* product box in the centre */
 .box {
@@ -153,9 +140,9 @@ a { color: inherit; }
   scrollbar-width: thin; scrollbar-color: var(--lilac) transparent;
   visibility: hidden; will-change: transform, opacity;
 }
-.page h2 { font: 400 clamp(38px, 6vw, 64px)/1.05 var(--display); margin-bottom: 40px; }
-.page h3 { font: 400 clamp(27px, 3.4vw, 38px)/1.15 var(--display); }
-.page h4 { font-size: 18px; font-weight: 600; }
+.page h2 { font: 400 clamp(42px, 7.4vw, 92px)/1.05 var(--display); margin-bottom: 40px; }
+.page h3 { font: 400 clamp(35px, 4.4vw, 54px)/1.15 var(--display); }
+.page h4 { font-size: 1.2em; font-weight: 600; }
 .page p { max-width: 60ch; margin-top: 10px; }
 .page ul { margin-top: 12px; padding-left: 20px; }
 .page li::marker { color: var(--rose); }
@@ -174,13 +161,30 @@ a { color: inherit; }
   aspect-ratio: var(--ratio, 4 / 3); border-radius: 8px;
   display: grid; place-items: center; padding: 10px;
   background: var(--c, var(--pink)); color: var(--ink);
-  font-size: 13px; text-align: center; overflow-wrap: anywhere;
+  font-size: 17px; line-height: 1.2; text-align: center; overflow-wrap: anywhere;
 }
 .slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
+/* click a photo to zoom in */
+.slot img { cursor: zoom-in; }
+.slot img:focus-visible { outline-offset: -4px; }
+.zoom {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  max-width: none; max-height: none; padding: 0; border: 0;
+  background: none; overflow: hidden; cursor: zoom-out;
+}
+.zoom::backdrop { background: none; }
+.zoom .shade { position: absolute; inset: 0; background: rgb(48 32 62 / .78); }
+.zoom img { position: absolute; }
+.zoom button {
+  position: absolute; top: 16px; right: 16px; width: 44px; height: 44px;
+  border: 0; border-radius: 50%; background: var(--paper); color: var(--ink);
+  font: 400 26px/1 var(--body); cursor: pointer;
+}
+
 /* student ID card */
 .id-card {
-  max-width: 660px; margin-top: 20px; overflow: hidden;
+  max-width: 760px; margin-top: 20px; overflow: hidden;
   border-radius: 16px; background: #f4eefa;
   box-shadow: 0 12px 32px rgb(92 62 110 / .2);
 }
@@ -188,8 +192,8 @@ a { color: inherit; }
   display: flex; justify-content: space-between; gap: 16px; align-items: baseline;
   padding: 14px 24px; background: var(--lilac);
 }
-.id-top strong { font: 500 22px/1.2 var(--display); }
-.id-main { display: grid; grid-template-columns: 160px 1fr; gap: 24px; padding: 24px; }
+.id-top strong { font: 500 30px/1.2 var(--display); }
+.id-main { display: grid; grid-template-columns: 190px 1fr; gap: 28px; padding: 24px; }
 .id-main dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; align-content: center; }
 .id-main dt { color: var(--ink-soft); }
 .id-main dd { margin: 0; font-weight: 500; }
@@ -208,7 +212,8 @@ a { color: inherit; }
   .entry { grid-template-columns: 1fr; }
   .entry + .entry, .resume { margin-top: 44px; padding-top: 44px; }
   .page h2 { margin-bottom: 28px; }
-  .node .label { font-size: 12px; }
+  .node .label { font-size: 19px; }
+  .docked .node .label { font-size: 16px; }
 }
 @media (max-width: 520px) {
   .pair { grid-template-columns: 1fr; }
@@ -249,9 +254,9 @@ a { color: inherit; }
         <li>[Result or number]</li>
       </ul>
     </div>
-    <div class="slot"><img src="images/planc-main.jpg" alt="PLAN:C. product" onerror="this.remove()">images/planc-main.jpg</div>
+    <div class="slot"><img src="https://i.pinimg.com/736x/7b/af/34/7baf343965c1db922a155b2bfc98f01c.jpg" alt="PLAN:C. product" onerror="this.remove()">images/planc-main.jpg</div>
     <div class="trio wide">
-      <div class="slot" style="--ratio:1"><img src="images/planc-1.jpg" alt="" onerror="this.remove()">images/planc-1.jpg</div>
+      <div class="slot" style="--ratio:1"><img src="https://i.pinimg.com/736x/92/81/60/928160a7c05a8279415243aa703bb9d5.jpg" alt="" onerror="this.remove()">images/planc-1.jpg</div>
       <div class="slot" style="--ratio:1;--c:var(--lilac)"><img src="images/planc-2.jpg" alt="" onerror="this.remove()">images/planc-2.jpg</div>
       <div class="slot" style="--ratio:1;--c:var(--yellow)"><img src="images/planc-3.jpg" alt="" onerror="this.remove()">images/planc-3.jpg</div>
     </div>
@@ -345,8 +350,8 @@ a { color: inherit; }
     <div class="id-main">
       <div class="slot" style="--ratio:3/4"><img src="images/portrait.jpg" alt="Portrait" onerror="this.remove()">images/portrait.jpg</div>
       <dl>
-        <dt>Name</dt><dd>YU-FANG (Sophie) LU</dd>
-        <dt>School</dt><dd>Taipei Private WEGO High School</dd>
+        <dt>Name</dt><dd>YU-FANG (Sophie), LU</dd>
+        <dt>School</dt><dd>WEGO Private Senior High School</dd>
         <dt>Class of</dt><dd>2027</dd>
         <dt>Interests</dt><dd>Piano, diving</dd>
       </dl>
@@ -376,30 +381,37 @@ a { color: inherit; }
 <!-- ============ DIAL / BOTTOM TAB BAR ============ -->
 <nav class="dial" id="dial" aria-label="Main">
   <div class="grab"></div>
-  <svg class="ring back" aria-hidden="true"><g></g></svg>
-  <svg class="ring front" aria-hidden="true"><g></g></svg>
+  <canvas class="ring back" aria-hidden="true"></canvas>
+  <canvas class="ring front" aria-hidden="true"></canvas>
 
   <a class="box" id="box" href="#home" aria-label="PLAN:C., back to main page">
     <img id="boxImg" alt="PLAN:C. Pre Makeup box" draggable="false">
   </a>
 
-  <a class="node" href="#business" style="--shade:#b9688f;--c:var(--pink)">
-    <span class="bead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 3-2 6.500-9 11.500z"/></svg></span>
+  <a class="node" href="#business" style="--c:var(--pink)">
+    <span class="bead"></span>
     <span class="label">Business</span>
   </a>
-  <a class="node" href="#internship" style="--shade:#7a68a6;--c:var(--lilac)">
-    <span class="bead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10C9 5 4 4 3.500 7s3 6 8.500 3zM12 10c3-5 8-6 8.500-3s-3 6-8.500 3z"/><path fill="none" d="M11.500 11c-1 4-3 6-5 9M12.500 11c1 4 3 6 5 9"/></svg></span>
+  <a class="node" href="#internship" style="--c:var(--lilac)">
+    <span class="bead"></span>
     <span class="label">Internship</span>
   </a>
-  <a class="node" href="#volunteer" style="--shade:#cf9440;--c:var(--yellow)">
-    <span class="bead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.8 6 3.500 9 9 10-5.500 1-8.200 4-9 10-.8-6-3.500-9-9-10 5.500-1 8.200-4 9-10z"/></svg></span>
+  <a class="node" href="#volunteer" style="--c:var(--yellow)">
+    <span class="bead"></span>
     <span class="label">Volunteer</span>
   </a>
-  <a class="node" href="#about" style="--shade:#674b95;--c:#b8a5d6">
-    <span class="bead"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke-width="1.6" d="M4 17c6 1 12-3 12-8 0-3-2-5-4-5s-4 2-4 6 3 8 12 8"/></svg></span>
+  <a class="node" href="#about" style="--c:#b8a5d6">
+    <span class="bead"></span>
     <span class="label">About</span>
   </a>
 </nav>
+
+<!-- ============ PHOTO ZOOM ============ -->
+<dialog class="zoom" id="zoom" aria-label="Enlarged photo">
+  <div class="shade"></div>
+  <img id="zoomImg" alt="">
+  <button type="button" aria-label="Close">&times;</button>
+</dialog>
 
 <script>
 /* One value turns the dial (pos) and one docks it to the bottom (dock).
@@ -408,12 +420,14 @@ const TABS = ["business", "internship", "volunteer", "about"];
 const SPEED = { turn: 60, dock: 42 };          // higher = faster transition
 const SPIN = 0.16;                             // main page orbit: 0.16 = one lap in 25 s, 0 = still
 const TILT = -14;                              // tilt of the ring in degrees
-const BANDS = [                                // ring bands: inner edge, outer edge, color, opacity
-  [0.83, 0.89, "#f3c9d8", 0.75],
-  [0.90, 0.985, "#a68fcb", 0.6],
-  [0.995, 1.045, "#fdf0bd", 0.85],
-  [1.06, 1.085, "#d987a6", 0.5],
-];
+const DUST = {                                 // the shiny dots around the butterflies' path (no line)
+  colors: ["#e0699f", "#8a63cf", "#f2c94c", "#c070dd"],   // glow colors; the center of each dot is white
+  count: 300,                                  // how many dots
+  size: 6.5,                                   // biggest dot, in pixels
+  spread: 46,                                  // how far they scatter from the path
+  glow: 0.9,                                   // 0 = plain white dots, 1 = strongest glow
+  twinkle: 1,                                  // blinking speed, 0 = still
+};
 
 const $ = (id) => document.getElementById(id);
 const nodes = [...document.querySelectorAll(".node")];
@@ -431,13 +445,105 @@ const mod = (a, n) => ((a % n) + n) % n;
 const mix = (a, b, t) => a + (b - a) * t;
 const clamp = (v) => Math.min(1, Math.max(0, v));
 
-/* ring = flat bands, drawn as a back half (behind the box) and a front half */
-const halves = [...document.querySelectorAll(".ring g")];
-for (const g of halves) for (const [, , color, alpha] of BANDS) {
-  const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  p.setAttribute("fill", color); p.setAttribute("fill-opacity", alpha);
-  g.append(p);
+/* shiny dust: glowing dots scattered along the path, brighter just behind each butterfly.
+   Two layers, so the dust goes behind the box and comes back in front of it. */
+const layers = [...document.querySelectorAll("canvas.ring")].map((c) => c.getContext("2d"));
+let flow = 1;                                  // 1 or -1 = flying direction, so the bright part is always behind
+const glows = DUST.colors.map((color) => {     // one small picture of a glowing dot per color
+  const c = document.createElement("canvas"), g = c.getContext("2d");
+  c.width = c.height = 96;
+  const paint = (r, stops) => {
+    const fill = g.createRadialGradient(48, 48, 0, 48, 48, r);
+    stops.forEach(([at, col]) => fill.addColorStop(at, col));
+    g.fillStyle = fill; g.fillRect(0, 0, 96, 96);
+  };
+  g.globalAlpha = DUST.glow;
+  paint(48, [[0, color], [0.3, color + "cc"], [0.55, color + "44"], [1, color + "00"]]);
+  g.globalAlpha = 1;
+  paint(17, [[0, "#ffffff"], [0.7, "#ffffff"], [1, "#ffffff00"]]);
+  return c;
+});
+const dust = Array.from({ length: DUST.count }, (_, i) => {
+  const bell = (Math.random() + Math.random() + Math.random()) / 1.5 - 1;    // mostly near the path
+  return {
+    slot: (i + Math.random()) / DUST.count * N, off: bell * (i % 9 ? 1 : 2.2),
+    size: 0.3 + 0.7 * Math.pow(Math.random(), 2.2), beat: 0.6 + Math.random() * 1.6,
+    phase: Math.random() * 7, glow: glows[i % glows.length],
+  };
+});
+function drawDust(W, H, m, point) {
+  const dpr = Math.min(2, devicePixelRatio || 1), small = Math.min(1, 0.62 + 0.38 * W / 900);
+  const time = calm.matches ? 0 : performance.now() / 1000 * DUST.twinkle;
+  for (const c of layers) {
+    if (c.canvas.width !== Math.round(W * dpr) || c.canvas.height !== Math.round(H * dpr)) {
+      c.canvas.width = Math.round(W * dpr); c.canvas.height = Math.round(H * dpr);
+    }
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, W, H);
+  }
+  dust.forEach((p, i) => {
+    if (W < 600 && i % 5 < 2) return;                                        // fewer dots on phones
+    const d = mod(p.slot + time * 0.012, N) - 1.5, ahead = mod(d + pos.x, 1);
+    const age = mix(1 - ahead, ahead, (flow + 1) / 2);                     // 0 = at the butterfly, 1 = far behind
+    const ends = 1 - m * clamp(Math.max((d - 2) / 0.4, (-1 - d) / 0.4));
+    const shine = 0.72 + 0.28 * Math.sin(time * p.beat * 2 + p.phase);
+    const alpha = ends * shine * (0.6 + 0.4 * Math.pow(1 - age, 0.8)) * (i % 3 ? 1 - 0.35 * m : 1 - m);
+    if (alpha < 0.02) return;
+    const at = point(d, p.off * DUST.spread * small * (1 - 0.6 * m));
+    const r = p.size * DUST.size * small * (1 + 0.35 * at.near) * (1 - 0.3 * m) * 2.8;   // 2.8 = room for the glow
+    const c = layers[at.near >= 0 ? 1 : 0];
+    c.globalAlpha = Math.min(1, alpha);
+    c.drawImage(p.glow, at.x - r, at.y - r, r * 2, r * 2);
+  });
 }
+
+/* butterflies in brush-line style. --c on each tab link is the wing color.
+   brush() turns a curve into a line that swells and thins like ink:
+   path = start point, then groups of 3 bezier points; widths = thickness along the way */
+function brush(path, widths) {
+  const left = [], right = [], parts = (path.length - 2) / 6, STEPS = 22;
+  for (let s = 0; s <= parts * STEPS; s++) {
+    const seg = Math.min(parts - 1, Math.floor(s / STEPS)), t = s / STEPS - seg, u = 1 - t;
+    const p = path.slice(seg * 6, seg * 6 + 8);
+    const at = (k) => u * u * u * p[k] + 3 * u * u * t * p[k + 2] + 3 * u * t * t * p[k + 4] + t * t * t * p[k + 6];
+    const go = (k) => u * u * (p[k + 2] - p[k]) + 2 * u * t * (p[k + 4] - p[k + 2]) + t * t * (p[k + 6] - p[k + 4]);
+    const w = s / (parts * STEPS) * (widths.length - 1), a = Math.min(widths.length - 2, Math.floor(w));
+    const half = mix(widths[a], widths[a + 1], (1 - Math.cos((w - a) * Math.PI)) / 2) / 2;
+    const x = at(0), y = at(1), dx = go(0), dy = go(1), len = Math.hypot(dx, dy) || 1;
+    left.push(`${(x - dy / len * half).toFixed(2)} ${(y + dx / len * half).toFixed(2)}`);
+    right.unshift(`${(x + dy / len * half).toFixed(2)} ${(y - dx / len * half).toFixed(2)}`);
+  }
+  const dot = (k, w) => w > 2 ? `<circle class="ink" cx="${path.at(k)}" cy="${path[(k + path.length) % path.length + 1]}" r="${w / 2}"/>` : "";   // round thick ends
+  return `<path class="ink" d="M${left.concat(right).join("L")}Z"/>` + dot(0, widths[0]) + (widths.at(-1) > 2 ? dot(-2, widths.at(-1)) : "");
+}
+const wash = (p) => {
+  let d = `M${p[0]} ${p[1]}`;
+  for (let i = 2; i < p.length; i += 6) d += `C${p.slice(i, i + 6).join(" ")}`;
+  return `<path class="wash" d="${d}Z"/>`;
+};
+const petals = (...list) => `<g opacity=".8">${list.map(([p]) => wash(p)).join("")}</g>` + list.map(([p, w]) => brush(p, w)).join("");
+const wing = (open, shut, art) => `<g class="wing" style="--open:${open};--shut:${shut}">${art}</g>`;
+
+function openButterfly() {                   // seen from above, wings spread
+  const half = petals([[1, 3, 14, 5, 38, 0, 40, 15, 42, 29, 26, 37, 17, 28, 11, 22, 6, 13, 1, 6], [1, 1.1, 2.6, 4.4, 2, 1]],
+    [[1, -2, 6, -19, 21, -40, 36, -41, 49, -41, 42, -28, 46, -19, 51, -5, 30, 5, 1, 2], [1, 1.5, 4, 3.6, 1.7, 1.1, 1]]);
+  return `<g transform="rotate(-16)">` +
+    wing("scaleX(-1)", "scaleX(-.7) skewY(8deg)", half) + wing("scaleX(1)", "scaleX(.7) skewY(8deg)", half) +
+    brush([0, -10, 0.5, -2, 0.5, 8, 0, 19], [4.6, 4.2, 3, 0.3]) +
+    brush([-3, -16, -3, -23, -5, -31, -10, -37], [0.5, 1.2, 2.4]) + brush([3, -16, 3, -23, 5, -31, 10, -37], [0.5, 1.2, 2.4]) + `</g>`;
+}
+function sideButterfly() {                   // seen from the side, flying right; 0,0 is where the wings join
+  const far = petals([[2, -3, 10, -15, 27, -32, 24, -46, 21, -55, 10, -46, 5, -37, 2, -32, -2, -28, -6, -25], [0.7, 1.4, 3.2, 4.2, 1.6, 0.5]]);
+  const near = petals([[-2, 1, -16, -8, -40, -7, -47, 7, -53, 22, -36, 28, -23, 23, -15, 20, -10, 16, -6, 11], [1, 1.5, 4.4, 3.2, 1.4, 0.5]],
+    [[0, -2, 0, -21, -17, -45, -35, -47, -48, -48, -40, -32, -45, -22, -49, -12, -42, -6, -34, -3], [1, 1.8, 4, 3.2, 1.6, 0.5]]);
+  return `<g transform="translate(9 10)">` +
+    wing("rotate(0deg) scaleX(1)", "rotate(-13deg) scaleX(.88)", far) + wing("rotate(0deg) scale(1,1)", "rotate(7deg) scale(.86,1)", near) +
+    brush([8, -5, 1, -3, -7, 8, -12, 20], [4.6, 3.6, 2, 0.3]) +
+    brush([13, -8, 20, -13, 28, -15, 36, -14], [0.5, 1.1, 2.4]) + brush([13, -5, 20, -7, 27, -6, 33, -2], [0.5, 1.1, 2.4]) + `</g>`;
+}
+beads.forEach((bead, i) => {
+  bead.innerHTML = `<svg viewBox="-55 -46 110 93" style="--beat:${1 + i * 0.13}s">${i % 2 ? sideButterfly() : openButterfly()}</svg>`;
+});
 
 /* stars */
 for (let i = 0; i < 80; i++) {
@@ -454,21 +560,17 @@ function render() {
 
   // main page orbit -> bottom arc
   const cx = W / 2;
-  const cy = mix(H * 0.57, H + 2, m);
+  const cy = mix(H * 0.58, H - 10, m);
   const rx = mix(Math.min(W * 0.38, 440), Math.min(W * 0.46, 330), m);
   const ry = mix(box.offsetHeight * 0.6, 110, m);
   const step = mix(90, 29, m) * Math.PI / 180;
 
   const tilt = TILT * (1 - m), sin = Math.sin(tilt * Math.PI / 180), cos = Math.cos(tilt * Math.PI / 180);
 
-  halves.forEach((g, front) => {
-    g.setAttribute("transform", `translate(${cx} ${cy}) rotate(${tilt})`);
-    BANDS.forEach(([a, b], k) => {
-      const i = mix(a, 0.994, m), o = mix(b, 1.006, m);      // the bands close into a thin line when docked
-      g.children[k].setAttribute("d",
-        `M${-rx * o} 0A${rx * o} ${ry * o} 0 0 ${1 - front} ${rx * o} 0L${rx * i} 0` +
-        `A${rx * i} ${ry * i} 0 0 ${front} ${-rx * i} 0Z`);
-    });
+  drawDust(W, H, m, (d, off) => {                         // off = distance outside the orbit
+    const sx = Math.sin(step * d), cy1 = -Math.cos(step * d);
+    const ox = (rx + off) * sx, oy = (ry + off) * cy1;
+    return { x: cx + ox * cos - oy * sin, y: cy + ox * sin + oy * cos, near: cy1 * (1 - m) };
   });
 
   nodes.forEach((node, i) => {
@@ -477,15 +579,14 @@ function render() {
     const x = cx + ox * cos - oy * sin;
     const y = cy + ox * sin + oy * cos;
     const near = -Math.cos(step * d) * (1 - m);            // 1 = in front of the box, -1 = behind it
-    const size = mix((small ? 62 : 92) * (1 + 0.3 * near), 48 + 14 * Math.max(0, 1 - Math.abs(d)), m);
+    const size = mix((small ? 64 : 104) * (1 + 0.3 * near), 48 + 14 * Math.max(0, 1 - Math.abs(d)), m);
     const edge = clamp(Math.max((d - 2) / 0.5, (-1 - d) / 0.5));
     node.style.transform = `translate(${x}px,${y}px)`;
     node.style.opacity = 1 - edge * m;                     // fades as it wraps round
     node.style.zIndex = m > 0.5 ? 60 : near >= -0.35 ? 56 + Math.round(near * 8) : 49 + Math.round(near * 40);
-    beads[i].style.setProperty("--turn", Math.sin(step * d) * (1 - m));
     beads[i].style.filter = `brightness(${1 + 0.06 * Math.min(0, near)})`;
-    beads[i].style.transform = `scale(${size / 92})`;
-    labels[i].style.transform = `translate(-50%,${size / 2 + 5}px)`;
+    beads[i].style.transform = `scale(${size / 92}) rotate(${(12 * Math.sin(step * d) - 8) * (1 - m)}deg)`;
+    labels[i].style.transform = `translate(-50%,${size * 0.52 + 6}px)`;
 
     const p = solo < 0 ? mod(i - pos.x + 2, N) - 2 : 0;
     const shown = (solo < 0 ? Math.abs(p) < 0.98 : i === solo) && m > 0.02;
@@ -508,7 +609,7 @@ function render() {
 }
 
 /* ---------- smooth spring, no bounce ---------- */
-let raf = 0, last = 0;
+let raf = 0, last = 0, lastPos = pos.x;
 function spring(s, k, dt) {
   if (calm.matches) { s.x = s.to; s.v = 0; return false; }
   s.v += (-k * (s.x - s.to) - 2 * Math.sqrt(k) * s.v) * dt;
@@ -524,6 +625,9 @@ function tick(now) {
   spin += ((orbiting && !hold ? SPIN : 0) - spin) * Math.min(1, dt * 4);   // eases in and out
   if (orbiting && !(drag && drag.moved)) pos.to += spin * dt;
   const a = drag && drag.moved ? false : spring(pos, SPEED.turn, dt);
+  const speed = (pos.x - lastPos) / dt;
+  lastPos = pos.x;
+  if (Math.abs(speed) > 0.04) flow += (Math.sign(speed) - flow) * Math.min(1, dt * 5);
   const b = spring(dock, SPEED.dock, dt);
   render();
   raf = a || b || orbiting ? requestAnimationFrame(tick) : 0;
@@ -532,7 +636,7 @@ function wake() {
   if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
 }
 
-/* the orbit pauses while the mouse is on a ball, so it is easy to click */
+/* the orbit pauses while the mouse is on a butterfly, so it is easy to click */
 let spin = 0, held = false;
 nodes.forEach((n) => {
   n.addEventListener("pointerenter", (e) => { held = e.pointerType === "mouse"; });
@@ -571,7 +675,7 @@ $("dial").addEventListener("pointerdown", (e) => {
   if (e.button) return;
   blockClick = false;
   // on the main page the front of the orbit follows the finger; on the tab bar the top does
-  const dir = active < 0 && e.clientY > innerHeight * 0.57 ? 1 : -1;
+  const dir = active < 0 && e.clientY > innerHeight * 0.58 ? 1 : -1;
   drag = { dir, id: e.pointerId, x: e.clientX, start: pos.x, moved: false, lastX: e.clientX, t: e.timeStamp, v: 0 };
 });
 addEventListener("pointermove", (e) => {
@@ -612,12 +716,63 @@ $("dial").addEventListener("dragstart", (e) => e.preventDefault());
 
 /* ---------- keyboard: left / right / Esc ---------- */
 addEventListener("keydown", (e) => {
-  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (zoom.open || e.altKey || e.ctrlKey || e.metaKey) return;
   const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
   if (dir && active >= 0) location.hash = TABS[mod(active + dir, N)];
   else if (dir) { pos.to += dir; wake(); }
   else if (e.key === "Escape" && active >= 0) location.hash = "home";
 });
+
+/* ---------- photos: one click zooms in, another click (or Esc) zooms out ---------- */
+const zoom = $("zoom"), zoomImg = $("zoomImg"), shade = zoom.querySelector(".shade");
+let zoomFrom = null, closing = false;
+
+function placeZoom() {                       // fit the whole photo in the window
+  const nw = zoomFrom.naturalWidth, nh = zoomFrom.naturalHeight;
+  const k = Math.min(innerWidth * 0.92 / nw, innerHeight * 0.88 / nh);
+  const w = nw * k, h = nh * k;
+  zoomImg.style.cssText = `width:${w}px;height:${h}px;left:${(innerWidth - w) / 2}px;top:${(innerHeight - h) / 2}px`;
+  return { w, h };
+}
+function animateZoom(out) {                  // grow from, or shrink back to, the small photo
+  const { w, h } = placeZoom(), r = zoomFrom.getBoundingClientRect();
+  const k = Math.max(r.width / w, r.height / h);
+  const cutX = (w - r.width / k) / 2, cutY = (h - r.height / k) / 2;
+  const dx = r.left + r.width / 2 - innerWidth / 2, dy = r.top + r.height / 2 - innerHeight / 2;
+  const small = { transform: `translate(${dx}px,${dy}px) scale(${k})`, clipPath: `inset(${cutY}px ${cutX}px round ${8 / k}px)` };
+  const big = { transform: "none", clipPath: "inset(0px 0px round 10px)" };
+  const how = { duration: calm.matches ? 0 : out ? 300 : 420, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" };
+  shade.animate(out ? { opacity: [1, 0] } : { opacity: [0, 1] }, how);
+  return zoomImg.animate(out ? [big, small] : [small, big], how);
+}
+function openZoom(img) {
+  if (zoom.open || !img.naturalWidth) return;
+  zoomFrom = img;
+  zoomImg.src = img.currentSrc || img.src;
+  zoomImg.alt = img.alt;
+  zoom.showModal();
+  animateZoom(false);
+}
+async function closeZoom() {
+  if (closing || !zoom.open) return;
+  closing = true;
+  await animateZoom(true).finished;
+  zoom.close();
+  zoomImg.getAnimations().concat(shade.getAnimations()).forEach((a) => a.cancel());
+  closing = false;
+}
+document.querySelectorAll(".slot img").forEach((img) => {
+  img.tabIndex = 0;
+  img.setAttribute("role", "button");
+  img.setAttribute("aria-label", "Zoom in" + (img.alt ? ": " + img.alt : ""));
+  img.addEventListener("click", () => openZoom(img));
+  img.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openZoom(img); }
+  });
+});
+zoom.addEventListener("click", closeZoom);
+zoom.addEventListener("cancel", (e) => { e.preventDefault(); closeZoom(); });
+addEventListener("resize", () => { if (zoom.open) placeZoom(); });
 
 route(true);
 </script>
